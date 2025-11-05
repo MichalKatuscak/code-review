@@ -1,0 +1,35 @@
+<?php ob_start(); ?>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>AutoReview AI</h1>
+        <p class="subtitle">Automated Code Review using Claude Code</p>
+
+        <div class="auth-content">
+            <p>Sign in with your GitHub account to start reviewing pull requests automatically.</p>
+
+            <a href="/auth/github" class="btn btn-primary btn-github">
+                <svg height="24" width="24" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+                Sign in with GitHub
+            </a>
+        </div>
+
+        <div class="features">
+            <h3>Features</h3>
+            <ul>
+                <li>Automatic PR review using Claude AI</li>
+                <li>Customizable review rules</li>
+                <li>Support for private repositories</li>
+                <li>Real-time notifications</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<?php
+$content = ob_get_clean();
+$title = 'Login - AutoReview AI';
+require __DIR__ . '/../layout.php';
+?>

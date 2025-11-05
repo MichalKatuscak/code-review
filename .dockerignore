@@ -1,0 +1,9 @@
+.git
+.idea
+.env
+vendor/
+database/*.db
+storage/logs/*.log
+storage/cache/*
+storage/jobs/*
+composer.lock

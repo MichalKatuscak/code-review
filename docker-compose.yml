@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:80"
+    volumes:
+      - ./database:/var/www/html/database
+      - ./storage:/var/www/html/storage
+      - ./.env:/var/www/html/.env
+    environment:
+      - APP_ENV=production
+      - APP_URL=http://localhost:8000
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: php scripts/queue-worker.php
+    volumes:
+      - ./database:/var/www/html/database
+      - ./storage:/var/www/html/storage
+      - ./.env:/var/www/html/.env
+    depends_on:
+      - web
+    restart: unless-stopped
