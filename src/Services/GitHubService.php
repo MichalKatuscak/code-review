@@ -69,7 +69,11 @@ class GitHubService
 
     public function getUserRepositories(): array
     {
-        return $this->makeRequest('/user/repos?per_page=100&sort=updated') ?? [];
+        // Fetch repositories with all affiliations (owner, collaborator, organization_member)
+        // This includes personal repos, repos you collaborate on, and org repos
+        $repos = $this->makeRequest('/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator,organization_member') ?? [];
+
+        return $repos;
     }
 
     public function getRepository(string $owner, string $repo): ?array

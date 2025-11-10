@@ -135,11 +135,10 @@ FORMAT;
         $promptFile = $this->workDir . '/prompt.txt';
         file_put_contents($promptFile, $prompt);
 
-        // Execute Claude Code CLI
-        // Note: This assumes a CLI tool that reads from file or stdin
+        // Execute Claude Code CLI via wrapper script
         $command = sprintf(
-            '%s --prompt-file %s 2>&1',
-            escapeshellcmd($claudePath),
+            '%s %s 2>&1',
+            escapeshellarg($claudePath),
             escapeshellarg($promptFile)
         );
 
