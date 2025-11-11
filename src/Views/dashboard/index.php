@@ -94,6 +94,20 @@
             </table>
         <?php endif; ?>
     </div>
+
+    <div class="section">
+        <h2>Settings</h2>
+        <div class="settings-card">
+            <h3>GitHub Connection</h3>
+            <p>Need to add organization access or update permissions? Reconnect your GitHub account to authorize additional scopes.</p>
+            <form method="POST" action="/auth/reauthorize" style="display: inline;">
+                <button type="submit" class="btn btn-secondary">Reconnect GitHub Account</button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--secondary);">
+                This will redirect you to GitHub to re-authorize the application with updated permissions.
+            </p>
+        </div>
+    </div>
 </div>
 
 <?php

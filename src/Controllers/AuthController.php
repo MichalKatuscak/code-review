@@ -30,6 +30,25 @@ class AuthController extends Controller
         $this->redirect($authUrl);
     }
 
+    public function reauthorize(): void
+    {
+        // Must be logged in to reauthorize
+        $user = AuthService::getCurrentUser();
+        if (!$user) {
+            $this->redirect('/login');
+            return;
+        }
+
+        $state = bin2hex(random_bytes(16));
+        $_SESSION['oauth_state'] = $state;
+        $_SESSION['reauthorizing'] = true; // Flag to track re-authorization
+
+        $github = new GitHubService();
+        $authUrl = $github->getAuthorizationUrl($state, true); // Force consent
+
+        $this->redirect($authUrl);
+    }
+
     public function githubCallback(): void
     {
         error_log("=== GitHub Callback Started ===");
