@@ -15,16 +15,22 @@ class GitHubService
         $this->accessToken = $accessToken;
     }
 
-    public function getAuthorizationUrl(string $state): string
+    public function getAuthorizationUrl(string $state, bool $forceConsent = false): string
     {
-        $params = http_build_query([
+        $params = [
             'client_id' => Config::get('github.client_id'),
             'redirect_uri' => Config::get('github.redirect_uri'),
-            'scope' => 'repo,user:email,write:repo_hook',
+            'scope' => 'repo,user:email,write:repo_hook,read:org',
             'state' => $state
-        ]);
+        ];
 
-        return "https://github.com/login/oauth/authorize?$params";
+        // GitHub will automatically prompt for new permissions if scopes have changed
+        // No need for 'prompt' parameter - just requesting different/additional scopes
+        // will trigger re-authorization screen
+
+        $queryString = http_build_query($params);
+
+        return "https://github.com/login/oauth/authorize?$queryString";
     }
 
     public function getAccessToken(string $code): ?string
@@ -69,7 +75,15 @@ class GitHubService
 
     public function getUserRepositories(): array
     {
-        return $this->makeRequest('/user/repos?per_page=100&sort=updated') ?? [];
+        // Get personal repos
+        $personalRepos = $this->makeRequest('/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator,organization_member') ?? [];
+
+        return $personalRepos;
+    }
+
+    public function getUserOrganizations(): array
+    {
+        return $this->makeRequest('/user/orgs') ?? [];
     }
 
     public function getRepository(string $owner, string $repo): ?array

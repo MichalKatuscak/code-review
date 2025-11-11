@@ -491,6 +491,25 @@ textarea.form-control {
     color: var(--dark);
 }
 
+/* Settings */
+.settings-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+}
+
+.settings-card h3 {
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.settings-card p {
+    color: var(--secondary);
+    margin-bottom: 1rem;
+}
+
 /* Footer */
 .footer {
     background: white;

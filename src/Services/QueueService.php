@@ -6,6 +6,7 @@ use App\Models\Job;
 use App\Models\PullRequest;
 use App\Models\Repository;
 use App\Models\Review;
+use App\Models\ReviewComment;
 
 class QueueService
 {

@@ -66,6 +66,12 @@ class ClaudeService
         $detailLevel = $repo->review_detail_level ?? 'medium';
         $customInstructions = $repo->custom_instructions ?? '';
 
+        // Read the actual diff content
+        $diffContent = file_get_contents($diffFile);
+        if ($diffContent === false) {
+            throw new \RuntimeException("Failed to read diff file: $diffFile");
+        }
+
         $prompt = <<<PROMPT
 You are a code reviewer. Please review the following pull request:
 
@@ -73,8 +79,6 @@ Title: {$prData['title']}
 Author: {$prData['user']['login']}
 Base Branch: {$prData['base']['ref']}
 Head Branch: {$prData['head']['ref']}
-
-Diff file: $diffFile
 
 Review Detail Level: $detailLevel
 
@@ -97,9 +101,19 @@ PROMPT;
             $prompt .= "\nAdditional Instructions:\n$customInstructions\n";
         }
 
+        $prompt .= <<<DIFF
+
+Here is the diff to review:
+
+```diff
+$diffContent
+```
+
+DIFF;
+
         $prompt .= <<<FORMAT
 
-Please format your response as JSON with the following structure:
+IMPORTANT: Respond with ONLY a valid JSON object, no additional text before or after. Use this exact structure:
 {
   "summary": "Overall assessment of the pull request",
   "comments": [
@@ -111,6 +125,8 @@ Please format your response as JSON with the following structure:
     }
   ]
 }
+
+If there are no issues, return an empty comments array.
 FORMAT;
 
         return $prompt;
@@ -138,7 +154,7 @@ FORMAT;
         // Execute Claude Code CLI
         // Note: This assumes a CLI tool that reads from file or stdin
         $command = sprintf(
-            '%s --prompt-file %s 2>&1',
+            '%s %s 2>&1',
             escapeshellcmd($claudePath),
             escapeshellarg($promptFile)
         );

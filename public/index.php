@@ -28,6 +28,7 @@ $router->get('/', AuthController::class, 'login');
 $router->get('/login', AuthController::class, 'login');
 $router->get('/auth/github', AuthController::class, 'githubAuth');
 $router->get('/auth/github/callback', AuthController::class, 'githubCallback');
+$router->post('/auth/reauthorize', AuthController::class, 'reauthorize');
 $router->get('/logout', AuthController::class, 'logout');
 
 // Webhook routes
